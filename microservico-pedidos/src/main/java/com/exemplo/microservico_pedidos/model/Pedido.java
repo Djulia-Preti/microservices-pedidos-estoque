@@ -12,12 +12,10 @@ public class Pedido {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // referencia logica ao produto que vive no Microservico A
     private Long produtoId;
 
     private Integer quantidadePedida;
 
-    // "APROVADO", "REJEITADO" ou "INDISPONIVEL"
     private String status;
 
     public Pedido() {

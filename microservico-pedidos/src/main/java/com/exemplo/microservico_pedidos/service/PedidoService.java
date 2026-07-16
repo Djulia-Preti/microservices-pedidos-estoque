@@ -37,7 +37,6 @@ public class PedidoService {
 
     private String avaliarStatus(PedidoRequest request) {
         try {
-            // Consulta sincrona ao Microservico A (Estoque) via Feign
             ProdutoDTO produto = estoqueClient.obterProdutoPorId(request.getProdutoId());
 
             boolean estoqueSuficiente = produto.getQuantidadeEstoque() != null
@@ -46,12 +45,8 @@ public class PedidoService {
             return estoqueSuficiente ? APROVADO : REJEITADO;
 
         } catch (FeignException.NotFound e) {
-            // Produto nao existe no Microservico A
             return REJEITADO;
         } catch (FeignException e) {
-            // Servico de Estoque fora do ar / inacessivel (resiliencia a falhas):
-            // em vez de propagar erro 500 para o cliente, tratamos como
-            // pedido nao atendido por indisponibilidade do estoque.
             return INDISPONIVEL;
         }
     }

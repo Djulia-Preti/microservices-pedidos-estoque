@@ -22,8 +22,6 @@ public class PedidoController {
         this.pedidoService = pedidoService;
     }
 
-    // POST /pedidos - recebe produtoId e quantidadePedida, valida contra o
-    // Microservico A (Estoque) e grava o pedido como APROVADO, REJEITADO ou INDISPONIVEL
     @PostMapping
     public ResponseEntity<Pedido> criarPedido(@RequestBody PedidoRequest request) {
         Pedido pedido = pedidoService.criarPedido(request);

@@ -18,7 +18,6 @@ public class ProdutoController {
         this.produtoRepository = produtoRepository;
     }
 
-    // GET /produtos/{id} -> retorna o produto em JSON ou 404 se nao existir
     @GetMapping("/{id}")
     public ResponseEntity<Produto> obterPorId(@PathVariable Long id) {
         return produtoRepository.findById(id)
